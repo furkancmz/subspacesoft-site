@@ -1,0 +1,32 @@
+    <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-10 text-xs text-zinc-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 sm:grid-cols-3">
+            <div>
+                <span class="font-display font-bold text-sm text-zinc-900 dark:text-white">SubSpaceSoft</span>
+                <p class="mt-2 leading-relaxed">Minimalist mobil ve web uygulamaları.</p>
+                <a href="mailto:{{EMAIL}}" class="mt-2 inline-block text-sky-600 dark:text-sky-400 hover:underline">{{EMAIL}}</a>
+            </div>
+            <div>
+                <span class="font-mono uppercase tracking-widest text-[10px]">Uygulamalar</span>
+                <ul class="mt-3 space-y-2">
+                    <li><a href="/ilk11/" class="hover:text-zinc-900 dark:hover:text-white">İlk 11: Futbolcu Kariyeri</a></li>
+                    <li><a href="/warpsprint/" class="hover:text-zinc-900 dark:hover:text-white">WarpSprint</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="font-mono uppercase tracking-widest text-[10px]">Gizlilik</span>
+                <ul class="mt-3 space-y-2">
+                    <li><a href="/ilk11/gizlilik/" class="hover:text-zinc-900 dark:hover:text-white">İlk 11 gizlilik politikası</a></li>
+                    <li><a href="/warpsprint/gizlilik/" class="hover:text-zinc-900 dark:hover:text-white">WarpSprint gizlilik politikası</a></li>
+                    <li><a href="/warpsprint/hesap-silme/" class="hover:text-zinc-900 dark:hover:text-white">WarpSprint hesap silme</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-zinc-200/60 dark:border-zinc-800/60">&copy; {{YEAR}} SubSpaceSoft. Tüm hakları saklıdır.</div>
+    </footer>
+
+    <script>
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+            var dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('sss-theme', dark ? 'dark' : 'light'); } catch (e) {}
+        });
+    </script>

@@ -1,0 +1,5 @@
+node_modules
+dist
+.github/modernize
+*.log
+scripts/eski-tasarim.html.bak
