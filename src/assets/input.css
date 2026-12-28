@@ -26,8 +26,11 @@
     .legal ol { @apply list-decimal; }
     .legal a { @apply text-sky-600 dark:text-sky-400 underline underline-offset-2; }
     .legal .meta { @apply mt-2 text-xs font-mono text-zinc-500; }
-    .legal .lang-switch { @apply mt-6 flex gap-2 text-xs font-mono; }
+    /* Dil seçici: kaydırırken üst menünün hemen altında sabit kalır */
+    .legal .lang-switch { @apply sticky top-16 sm:top-20 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 mt-6 py-3 flex gap-2 text-xs font-mono bg-crisp-50/95 dark:bg-obsidian-950/95 backdrop-blur; }
     .legal .lang-switch a { @apply no-underline px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300; }
+    .legal .lang-switch a.active { @apply bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-obsidian-950 dark:border-white; }
+    .legal [id="tr"], .legal [id="en"] { @apply scroll-mt-36; }
     .legal table { @apply mt-4 w-full text-xs border-collapse; }
     .legal th, .legal td { @apply border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-left align-top; }
     .legal th { @apply bg-zinc-100 dark:bg-obsidian-850 font-semibold; }
