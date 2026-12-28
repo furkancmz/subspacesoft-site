@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .no-scrollbar::-webkit-scrollbar { height: 6px; }
+    .no-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .no-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+    /* Uygulama sayfası: ekran görüntüsü kartı */
+    .shot { @apply snap-start shrink-0 w-[180px] sm:w-[210px] rounded-[24px] p-1.5 bg-zinc-900 border border-zinc-700 shadow-lg cursor-zoom-in transition-transform hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400; }
+    .shot img { @apply w-full h-auto rounded-[18px] block; }
+
+    .feature { @apply block p-5 rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800; }
+    .feature h3 { @apply font-display font-bold text-base mb-1.5; }
+    .feature p { @apply text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed; }
+
+    /* Yasal metinler (gizlilik, hesap silme) */
+    .legal { @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300; }
+    .legal h1 { @apply font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-zinc-900 dark:text-white; }
+    .legal h2 { @apply font-display font-bold text-xl text-zinc-900 dark:text-white mt-10 mb-3; }
+    .legal h3 { @apply font-semibold text-zinc-900 dark:text-white mt-6 mb-2; }
+    .legal p { @apply mt-3; }
+    .legal ul, .legal ol { @apply mt-3 pl-5 space-y-1.5; }
+    .legal ul { @apply list-disc; }
+    .legal ol { @apply list-decimal; }
+    .legal a { @apply text-sky-600 dark:text-sky-400 underline underline-offset-2; }
+    .legal .meta { @apply mt-2 text-xs font-mono text-zinc-500; }
+    .legal .lang-switch { @apply mt-6 flex gap-2 text-xs font-mono; }
+    .legal .lang-switch a { @apply no-underline px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300; }
+    .legal table { @apply mt-4 w-full text-xs border-collapse; }
+    .legal th, .legal td { @apply border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-left align-top; }
+    .legal th { @apply bg-zinc-100 dark:bg-obsidian-850 font-semibold; }
+    .legal hr { @apply my-14 border-zinc-200 dark:border-zinc-800; }
+}

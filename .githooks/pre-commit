@@ -1,0 +1,8 @@
+#!/bin/sh
+# Kural: main'e doğrudan commit yok. Her değişiklik dal → PR → merge yoluyla gider.
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+if [ "$branch" = "main" ]; then
+  echo "HATA: main dalına doğrudan commit yapılamaz."
+  echo "Yeni dal aç:  git switch -c <dal-adi>   → commit → push → Pull Request"
+  exit 1
+fi

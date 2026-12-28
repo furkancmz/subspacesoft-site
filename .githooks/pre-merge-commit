@@ -1,0 +1,7 @@
+#!/bin/sh
+# Yerel main'de merge commit'i de yok: main yalnızca GitHub'da PR merge edilerek ilerler (git pull ile alınır).
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+if [ "$branch" = "main" ]; then
+  echo "HATA: main dalında yerel merge yapılamaz. PR'ı GitHub'da merge et, sonra: git pull"
+  exit 1
+fi
