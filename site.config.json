@@ -1,4 +1,21 @@
 {
   "domain": "subspacesoft.com",
-  "email": "destek@subspacesoft.com"
+  "email": "destek@subspacesoft.com",
+  "betaMail": {
+    "subject": "SubSpaceSoft - Beta test başvurusu",
+    "body": [
+      "Merhaba,",
+      "",
+      "Beta testine katılmak istiyorum.",
+      "",
+      "Ad Soyad: ",
+      "Google Play hesabımın Gmail adresi (test daveti bu adrese gelir): ",
+      "Test etmek istediğim uygulama (İlk 11 / WarpSprint / ikisi de): ",
+      "Cihaz marka ve modeli (örn. Samsung Galaxy A54): ",
+      "İşletim sistemi ve sürümü (örn. Android 14 / iOS 18): ",
+      "",
+      "Not: Uygulamalarımız şimdilik yalnızca Android'de. iOS kullanıyorsan yine de yaz; iOS sürümü çıkınca haber verelim.",
+      "Bu bilgiler yalnızca beta testi daveti için kullanılır."
+    ]
+  }
 }

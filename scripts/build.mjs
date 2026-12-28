@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Site derlemesi: src/ → dist/
 //  - HTML'de <!-- @head -->, <!-- @header -->, <!-- @footer --> yerine src/partials/* konur
-//  - {{EMAIL}}, {{DOMAIN}}, {{YEAR}} site.config.json'dan doldurulur
+//  - {{EMAIL}}, {{DOMAIN}}, {{YEAR}}, {{BETA_MAILTO}} site.config.json'dan doldurulur
 //  - Tailwind CSS derlenir (CDN yok)
 //  - Doğrulama: doldurulmamış yer tutucu ya da kırık site içi bağlantı varsa derleme başarısız olur
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -12,7 +12,9 @@ const root = path.resolve(import.meta.dirname, '..')
 const src = path.join(root, 'src')
 const dist = path.join(root, 'dist')
 const cfg = JSON.parse(readFileSync(path.join(root, 'site.config.json'), 'utf8'))
-const vars = { EMAIL: cfg.email, DOMAIN: cfg.domain, YEAR: String(new Date().getFullYear()) }
+// Beta başvuru linki: konu + doldurulacak şablon (mailto'da satır sonu CRLF)
+const betaMailto = `mailto:${cfg.email}?subject=${encodeURIComponent(cfg.betaMail.subject)}&body=${encodeURIComponent(cfg.betaMail.body.join('\r\n'))}`
+const vars = { EMAIL: cfg.email, DOMAIN: cfg.domain, YEAR: String(new Date().getFullYear()), BETA_MAILTO: betaMailto }
 
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(dist, { recursive: true })
