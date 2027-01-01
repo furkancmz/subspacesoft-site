@@ -13,15 +13,21 @@ Derleme, doldurulmamış yer tutucu ya da kırık site içi bağlantı (`/…` i
 
 ## Yapı
 ```
-src/partials/       head, header, footer: her sayfaya <!-- @head --> vb. ile girer
-src/index.html      ana sayfa
-src/ilk11/          İlk 11 tanıtımı · gizlilik/ (Play Console'daki gizlilik URL'si)
+src/partials/       head, header, footer (+ header.en, footer.en): her sayfaya <!-- @head --> vb. ile girer
+src/index.html      ana sayfa (TR)
+src/en/             İngilizce sayfalar: index, ilk11/, warpsprint/ (EN başlık/alt bilgi otomatik seçilir)
+src/ilk11/          Armband tanıtımı (eski adı İlk 11; adres değişmez) · gizlilik/ (Play Console'daki gizlilik URL'si)
 src/warpsprint/     WarpSprint tanıtımı · gizlilik/ · hesap-silme/ (Play'in hesap silme URL'si)
 src/assets/         input.css (Tailwind + bileşen sınıfları: .feature, .shot, .legal), görseller
 src/app-ads.txt     AdMob yayıncı satırı (kökte olmalı) · CNAME · robots.txt · sitemap.xml · 404.html
 site.config.json    alan adı ve iletişim e-postası (tek kaynak)
 ```
 Yeni sayfa eklenince `sitemap.xml`'e ve gerekiyorsa footer'a da ekle.
+
+**İki dil:** Tanıtım sayfalarının İngilizcesi `src/en/<aynı yol>` altında durur; derleme dil düğmesini (`{{ALT_URL}}`) ve
+hreflang etiketlerini buna göre üretir. Türkçe bir tanıtım metnini değiştirirken İngilizce karşılığını da güncelle.
+Yasal sayfalar tek sayfada TR + EN'dir (`#tr` / `#en`); İngilizce sayfalar onlara `#en` ile bağlanır.
+Görseller: Armband'ın İngilizce ekran görüntüleri `assets/ilk11/en/`.
 
 ## Kurallar
 - **`main`'e doğrudan commit/push yok.** dal → PR → kullanıcı merge eder. `.githooks/` bunu zorunlu kılar. PR'ı asla kendin merge etme.
