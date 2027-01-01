@@ -17,5 +17,22 @@
       "Not: Uygulamalarımız şimdilik yalnızca Android'de. iOS kullanıyorsan yine de yaz; iOS sürümü çıkınca haber verelim.",
       "Bu bilgiler yalnızca beta testi daveti için kullanılır."
     ]
+  },
+  "betaMailEn": {
+    "subject": "SubSpaceSoft - Beta test application",
+    "body": [
+      "Hello,",
+      "",
+      "I would like to join the beta test.",
+      "",
+      "Full name: ",
+      "Gmail address of my Google Play account (the test invite is sent here): ",
+      "App I want to test (Armband / WarpSprint / both): ",
+      "Device brand and model (e.g. Samsung Galaxy A54): ",
+      "Operating system and version (e.g. Android 14 / iOS 18): ",
+      "",
+      "Note: Our apps are Android-only for now. If you use iOS, write anyway; we will let you know when the iOS version is out.",
+      "This information is used only for the beta test invite."
+    ]
   }
 }
