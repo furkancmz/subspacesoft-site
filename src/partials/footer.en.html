@@ -1,0 +1,46 @@
+    <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-10 text-xs text-zinc-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 sm:grid-cols-3">
+            <div>
+                <span class="font-display font-bold text-sm text-zinc-900 dark:text-white">SubSpaceSoft</span>
+                <p class="mt-2 leading-relaxed">Minimalist mobile and web apps.</p>
+                <a href="mailto:{{EMAIL}}" class="mt-2 inline-block text-sky-600 dark:text-sky-400 hover:underline">{{EMAIL}}</a>
+            </div>
+            <div>
+                <span class="font-mono uppercase tracking-widest text-[10px]">Apps</span>
+                <ul class="mt-3 space-y-2">
+                    <li><a href="/en/ilk11/" class="hover:text-zinc-900 dark:hover:text-white">Armband: Football Career</a></li>
+                    <li><a href="/en/warpsprint/" class="hover:text-zinc-900 dark:hover:text-white">WarpSprint</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="font-mono uppercase tracking-widest text-[10px]">Privacy</span>
+                <ul class="mt-3 space-y-2">
+                    <li><a href="/ilk11/gizlilik/#en" class="hover:text-zinc-900 dark:hover:text-white">Armband privacy policy</a></li>
+                    <li><a href="/warpsprint/gizlilik/#en" class="hover:text-zinc-900 dark:hover:text-white">WarpSprint privacy policy</a></li>
+                    <li><a href="/warpsprint/hesap-silme/#en" class="hover:text-zinc-900 dark:hover:text-white">WarpSprint account deletion</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-zinc-200/60 dark:border-zinc-800/60">&copy; {{YEAR}} SubSpaceSoft. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Legal pages: highlight the section being read in the language switch
+        (function () {
+            var links = document.querySelectorAll('.lang-switch a');
+            var en = document.getElementById('en');
+            if (!links.length || !en) return;
+            function sync() {
+                var inEn = en.getBoundingClientRect().top < window.innerHeight * 0.4;
+                links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === (inEn ? '#en' : '#tr')); });
+            }
+            window.addEventListener('scroll', sync, { passive: true });
+            sync();
+        })();
+    </script>
+    <script>
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+            var dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('sss-theme', dark ? 'dark' : 'light'); } catch (e) {}
+        });
+    </script>
